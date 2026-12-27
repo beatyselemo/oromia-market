@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OROMIA MARKET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f4;color:#172b20}
+header{background:#10452e;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#f5c342}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{background:linear-gradient(120deg,#10452e,#278052);color:white;text-align:center;padding:65px 20px}
+.hero h1{font-size:36px}
+.hero p{font-size:18px;line-height:1.6}
+button{background:#f2bd38;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:30px auto;padding:15px}
+.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.categories button{background:#dce9df}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 9px #0001;text-align:center}
+.art{font-size:55px;background:#edf3ed;padding:20px;border-radius:10px}
+.price{font-weight:bold;color:#17633d}
+.card button{background:#17633d;color:white;width:100%}
+section.info{background:white;padding:22px;margin-top:30px;border-radius:12px}
+footer{text-align:center;background:#103b29;color:white;padding:25px;margin-top:40px}
+#cart{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">OROMIA MARKET</div>
+<nav>
+<a href="#home">Mana</a>
+<a href="#products">Gabaa</a>
+<a href="#sell">Gurgurii</a>
+<a href="#contact">Nu qunnamaa</a>
+</nav>
+<div id="cart">🛒 0</div>
+</header>
+
+<section class="hero" id="home">
+<h1>Gabaa Dijitaalaa OROMIA MARKET</h1>
+<p>Kitaabota, uffata, meeshaalee mana keessaa, elektirooniksii fi oomishaalee adda addaa bakka tokko irraa bitadhu.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Oomishaalee Ilaali</button>
+</section>
+
+<main>
+<section id="products">
+<h2>Oomishaalee Gabaa</h2>
+<input class="search" id="search" placeholder="Oomisha barbaadi..." oninput="showProducts()">
+<div class="categories">
+<button onclick="filter('All')">Hunda</button>
+<button onclick="filter('Books')">Kitaabota</button>
+<button onclick="filter('Fashion')">Uffata</button>
+<button onclick="filter('Electronics')">Elektirooniksii</button>
+<button onclick="filter('Home')">Meeshaalee Manaa</button>
+</div>
+<div class="grid" id="items"></div>
+</section>
+
+<section class="info" id="sell">
+<h2>Gurgurtootaaf</h2>
+<p>Daldala kee OROMIA MARKET irratti beeksisi. Gurgurtoonni fi bitattoonni bakka tokko keessatti wal argatu.</p>
+<p>Galmeen gurgurtootaa fi kuusaan oomishaa marsaa itti aanu keessatti ni dabalamu.</p>
+</section>
+
+<section class="info">
+<h2>Kaffaltii fi Geejjiba</h2>
+<p>Telebirr, CBE Birr, baankii fi kaffaltii yeroo geejjibaa irratti hojjechuuf karoorfameera. Tajaajilli kaffaltii amma hin walqabne.</p>
+</section>
+</main>
+
+<footer id="contact">
+<h3>OROMIA MARKET</h3>
+<p>Gabaa onlaayinii Oromiyaa — bittaa fi gurgurtaa salphaa.</p>
+<p>Afaan Oromoo | Amharic | English</p>
+<p>© 2026 OROMIA MARKET</p>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Kitaaba Afaan Oromoo",cat:"Books",price:450,icon:"📚"},
+{id:2,name:"Uffata Aadaa Oromoo",cat:"Fashion",price:1200,icon:"👘"},
+{id:3,name:"Bilbila Harkaa",cat:"Electronics",price:12500,icon:"📱"},
+{id:4,name:"Meeshaalee Manaa",cat:"Home",price:1850,icon:"🏠"},
+{id:5,name:"Boorsaa",cat:"Fashion",price:950,icon:"👜"},
+{id:6,name:"Meeshaalee Barnootaa",cat:"Books",price:320,icon:"✏️"},
+{id:7,name:"Earphones",cat:"Electronics",price:650,icon:"🎧"},
+{id:8,name:"Meeshaa Nyaataa",cat:"Home",price:780,icon:"🍽️"}
+];
+let category="All",cart=0;
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));
+document.getElementById("items").innerHTML=list.map(p=>`
+<div class="card">
+<div class="art">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">ETB ${p.price.toLocaleString()}</p>
+<button onclick="addCart()">Gara Bittaa Dabali</button>
+</div>`).join("")||"<p>Oomishni hin argamne.</p>";
+}
+function filter(c){category=c;showProducts()}
+function addCart(){cart++;document.getElementById("cart").innerText="🛒 "+cart}
+showProducts();
+</script>
+</body>
+</html>
